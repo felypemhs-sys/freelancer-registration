@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Pro | Cadastro Premium</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Decor -->
+        <div class="bg-glow"></div>
+        
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon"></span>
+                <h1>Freelancer<span>Pro</span></h1>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="steps-indicators">
+                    <div class="step-dot active" data-step="1"><span>1</span></div>
+                    <div class="step-dot" data-step="2"><span>2</span></div>
+                    <div class="step-dot" data-step="3"><span>3</span></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="form-wrapper">
+            <form id="registrationForm" novalidate>
+                
+                <!-- ETAPA 1: Dados Pessoais -->
+                <section class="form-step active" id="step1">
+                    <div class="step-header">
+                        <h2>Dados Pessoais</h2>
+                        <p>Comece preenchendo suas informações básicas para identificação.</p>
+                    </div>
+                    
+                    <div class="input-grid">
+                        <div class="input-group full">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" name="nome" placeholder="Como no seu documento" required>
+                            <span class="error-msg">Por favor, insira seu nome completo</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="cpf">CPF</label>
+                            <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required>
+                            <span class="error-msg">CPF inválido</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="rg">RG</label>
+                            <input type="text" id="rg" name="rg" placeholder="00.000.000-0" required>
+                            <span class="error-msg">RG obrigatório</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="nascimento">Data de Nascimento</label>
+                            <input type="text" id="nascimento" name="nascimento" placeholder="DD/MM/AAAA" required>
+                            <span class="error-msg">Data inválida</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                            <span class="error-msg">Telefone inválido</span>
+                        </div>
+                        
+                        <div class="input-group full">
+                            <label for="email">E-mail Profissional</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                            <span class="error-msg">E-mail inválido</span>
+                        </div>
+                        
+                        <div class="input-group full">
+                            <label for="endereco">Endereço Completo</label>
+                            <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade - UF" required>
+                            <span class="error-msg">Endereço obrigatório</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-primary next-step">Próxima Etapa <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </section>
+
+                <!-- ETAPA 2: Documentos -->
+                <section class="form-step" id="step2">
+                    <div class="step-header">
+                        <h2>Documentação</h2>
+                        <p>Precisamos verificar sua identidade para garantir a segurança da plataforma.</p>
+                    </div>
+                    
+                    <div class="upload-grid">
+                        <!-- Frente do Documento -->
+                        <div class="upload-card" id="card-frente">
+                            <div class="upload-content">
+                                <i class="fas fa-id-card"></i>
+                                <h3>Frente do Documento</h3>
+                                <p>RG ou CNH (lado da foto)</p>
+                                <div class="preview-container hidden">
+                                    <img src="" alt="Preview">
+                                    <button type="button" class="remove-upload"><i class="fas fa-times"></i></button>
+                                </div>
+                                <label class="upload-btn">
+                                    <span>Selecionar Arquivo</span>
+                                    <input type="file" name="doc_frente" accept="image/*" capture="environment" required>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Verso do Documento -->
+                        <div class="upload-card" id="card-verso">
+                            <div class="upload-content">
+                                <i class="fas fa-id-card-clip"></i>
+                                <h3>Verso do Documento</h3>
+                                <p>Lado com as informações</p>
+                                <div class="preview-container hidden">
+                                    <img src="" alt="Preview">
+                                    <button type="button" class="remove-upload"><i class="fas fa-times"></i></button>
+                                </div>
+                                <label class="upload-btn">
+                                    <span>Selecionar Arquivo</span>
+                                    <input type="file" name="doc_verso" accept="image/*" capture="environment" required>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Selfie -->
+                        <div class="upload-card full" id="card-selfie">
+                            <div class="upload-content">
+                                <i class="fas fa-camera-retro"></i>
+                                <h3>Selfie com Documento</h3>
+                                <p>Segure seu documento próximo ao rosto em um local iluminado</p>
+                                <div class="preview-container hidden">
+                                    <img src="" alt="Preview">
+                                    <button type="button" class="remove-upload"><i class="fas fa-times"></i></button>
+                                </div>
+                                <label class="upload-btn">
+                                    <span>Tirar Foto</span>
+                                    <input type="file" name="doc_selfie" accept="image/*" capture="user" required>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-secondary prev-step"><i class="fas fa-arrow-left"></i> Voltar</button>
+                        <button type="button" class="btn btn-primary next-step">Próxima Etapa <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </section>
+
+                <!-- ETAPA 3: Confirmação -->
+                <section class="form-step" id="step3">
+                    <div class="step-header">
+                        <h2>Finalização</h2>
+                        <p>Revise os termos e confirme o envio do seu cadastro.</p>
+                    </div>
+                    
+                    <div class="confirmation-box">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="lgpd" name="lgpd" required>
+                            <label for="lgpd">Estou de acordo com a <strong>Lei Geral de Proteção de Dados (LGPD)</strong> e autorizo o processamento das minhas informações.</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="veracidade" name="veracidade" required>
+                            <label for="veracidade">Declaro que todas as informações e documentos enviados são verdadeiros e de minha titularidade.</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="button" class="btn btn-secondary prev-step"><i class="fas fa-arrow-left"></i> Voltar</button>
+                        <button type="submit" class="btn btn-primary" id="btnSubmit">
+                            <span class="btn-text">Finalizar Cadastro</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </div>
+                </section>
+            </form>
+
+            <!-- TELA DE SUCESSO -->
+            <section class="success-screen hidden" id="successScreen">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h2>Cadastro Enviado!</h2>
+                    <p>Recebemos suas informações com sucesso. Nossa equipe analisará seus documentos e entraremos em contato via e-mail em até 48 horas.</p>
+                    <button type="button" class="btn btn-primary" onclick="location.reload()">Voltar ao Início</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Freelancer Pro. Todos os direitos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Privacidade</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Ajuda</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
